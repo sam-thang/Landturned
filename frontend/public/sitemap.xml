@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The list of pages search engines should know about (robots.txt points here). A place is not a page of its own:
+     it's the homepage with ?lat=...&lon=... in the address, and its canonical link points back to the homepage. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://landturned.com/</loc> <!-- The homepage: the globe and the app -->
+  </url>
+  <url>
+    <loc>https://landturned.com/how/</loc> <!-- "How this works": the method page -->
+  </url>
+</urlset>

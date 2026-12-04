@@ -11,7 +11,7 @@ from typing import Annotated  # Lets us attach extra rules to a function input (
 # HTTPException (for sending back an error answer) and Query (rules for ?name=value inputs in the address)
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware  # Compresses replies (like zipping a file) so they travel faster
-from fastapi.responses import HTMLResponse, StreamingResponse  # A web page reply, and a reply sent piece by piece as each piece is ready (the long view)
+from fastapi.responses import HTMLResponse, RedirectResponse, StreamingResponse  # A web page reply, a "go to this other address" reply, and a reply sent piece by piece as each piece is ready (the long view)
 from fastapi.staticfiles import StaticFiles  # Hands out ready-made files (the built website) as they are
 
 from app import analysis, change_image, geocoding, landcover, longview, share, wayback  # Our own code: the land-cover analysis, data URLs (change_image), the address search, the land-cover data, the long view's Landsat photos, sharing pictures (share), and Esri's imagery archive
@@ -21,6 +21,23 @@ app = FastAPI(title="Landturned backend")
 # Compress every reply bigger than 1,000 bytes for browsers that accept it (all modern ones do). The website's code
 # shrinks from about 1.8 MB to about 0.7 MB, and the analysis answers shrink too.
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+# The one official address. Render's own address for this server (landturn.onrender.com) shows the same site, which
+# search engines would see as a duplicate copy, so it sends every visitor on to landturned.com with a "301" answer
+# ("moved permanently": search engines then credit the official address). www.landturned.com and http:// are already
+# redirected before they reach this server (checked 2026-12-04). /api/health is left alone: Render uses it to check
+# that the server is alive.
+OFFICIAL_SITE = "https://landturned.com"  # Where visitors are sent
+RENDER_HOST = "landturn.onrender.com"  # Render's own address for this service
+
+
+@app.middleware("http")  # "Middleware": runs for every request, before the matching address's function
+async def send_to_official_address(request: Request, call_next):
+    host = request.headers.get("host", "").split(":")[0].lower()  # The address the visitor typed, without any port number
+    if host == RENDER_HOST and request.url.path != "/api/health":  # Render's address, and not its health check:
+        query = f"?{request.url.query}" if request.url.query else ""  # Keep the "?lat=...&lon=..." part, if any
+        return RedirectResponse(f"{OFFICIAL_SITE}{request.url.path}{query}", status_code=301)  # Same page, official address, moved permanently
+    return await call_next(request)  # Any other address: carry on as normal
 
 # Check which land-cover years exist (is a newer year than the newest known one published yet?) as soon as the server starts,
 # in the background, so the first visitor doesn't wait for it. "daemon=True": this helper never keeps the server from stopping.
@@ -192,6 +209,13 @@ if (FRONTEND_DIST / "index.html").exists():  # A built site is there:
     @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)  # GET, and HEAD (some link checkers only ask for the headers)
     def page_route(request: Request) -> HTMLResponse:  # Hands back the page as HTML
         return HTMLResponse(share.page_for(INDEX_PAGE, dict(request.query_params), str(request.base_url)))  # The page with its tags filled in
+
+    # "/how" without the closing slash: the file server below would send it on to "/how/" with a 307 ("moved for now"),
+    # so search engines might keep both addresses. A 301 ("moved permanently") tells them "/how/" is the one to keep.
+    @app.api_route("/how", methods=["GET", "HEAD"], include_in_schema=False)  # Only this exact address
+    def how_without_slash(request: Request) -> RedirectResponse:  # Hands back a "go there instead" answer
+        query = f"?{request.url.query}" if request.url.query else ""  # Keep any "?..." part
+        return RedirectResponse(f"/how/{query}", status_code=301)  # Moved permanently, to the address with the slash
 
     # Serve it at "/". html=True: a folder address gets its index.html, so "/" is the app and "/how/" is "How this works".
     app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="site")

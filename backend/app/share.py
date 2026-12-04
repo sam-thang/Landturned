@@ -290,9 +290,45 @@ def to_jpeg(picture):
     return buffer.getvalue()  # The bytes
 
 
-@functools.lru_cache(maxsize=1)  # Drawn once
+SHOWCASE = (30.015, 31.7256, "New Capital, Egypt")  # The site card's place: desert in 1985, a new capital city by 2025 (a globe hotspot, so its photos are saved)
+_site_card = {}  # The site card once drawn from the photos (kept here, not with lru_cache, so a fallback is never kept for good)
+
+
 def default_card():
-    """The card for the site itself: the landing headline with its four-colour underline."""
+    """The card for the site itself: the headline above a before/after pair of Landsat photos of the showcase place
+    (1985 and the newest). Landsat only, never Esri imagery, so the picture is free to share. Until those photos are
+    saved on this server, the text-only card stands in."""
+    if "card" in _site_card:  # Drawn before:
+        return _site_card["card"]  # the same bytes again
+    lat, lon, name = SHOWCASE  # The place
+    frames, _ = long_view_material(lat, lon, square=False, saved_only=True)  # Its saved photos, without the analysis square (never waits)
+    if len(frames) < 2:  # Not saved here (e.g. a fresh server):
+        return text_card()  # the text-only card for now (the photos card is tried again next time)
+    first, last = min(frames), max(frames)  # The earliest and the newest saved year
+    card = Image.new("RGB", (CARD_W, CARD_H), SHEET)  # The dark sheet
+    draw = ImageDraw.Draw(card)  # A pen
+    draw.text((60, 44), "Every place on Earth has turned.", font=font("sans", 52, "Medium"), fill=INK)  # The site's headline
+    side, top, gap = 400, 140, 50  # Each photo's size, where they start, and the space between them
+    for i, slot in enumerate((first, last)):  # The two photos
+        record, jpeg = frames[slot]  # The photo
+        card.paste(frame_picture(record, jpeg, None, side), (60 + i * (side + gap), top))  # Side by side, each with its date tag
+    draw.text((60 + side + 9, top + side / 2 - 24), "→", font=font("sans", 36), fill=MUTED)  # An arrow between them
+    x = 60 + 2 * side + gap + 30  # The narrow column to the right of the photos
+    place = font("sans", 30, "Medium")  # The place's size
+    draw.text((x, top), "New Capital,", font=place, fill=INK)  # The place, first line
+    draw.text((x, top + 38), "Egypt", font=place, fill=INK)  # ...second line
+    draw_label(draw, (x, top + 96), f"{first} → {last}", 16, MUTED)  # The years
+    small = font("sans", 19)  # The credit's size
+    for i, line in enumerate(("Landsat photos", "courtesy of USGS")):  # The credit USGS asks for, on two lines
+        draw.text((x, top + side - 50 + i * 26), line, font=small, fill=MUTED)  # At the bottom of the column
+    card_frame(draw)  # The colour bar and the address
+    _site_card["card"] = to_jpeg(card)  # Keep it
+    return _site_card["card"]  # Done
+
+
+@functools.lru_cache(maxsize=1)  # Drawn once
+def text_card():
+    """The text-only card: the landing headline with its four-colour underline (used until the showcase photos are saved)."""
     card = Image.new("RGB", (CARD_W, CARD_H), SHEET)  # The dark sheet
     draw = ImageDraw.Draw(card)  # A pen
     draw_label(draw, (60, 70), "Landturned", 18, MUTED)  # The name, as a sheet label
@@ -416,4 +452,6 @@ def page_for(page, params, base_url):
         page = set_meta(page, key, title)  # Set it
     for key in ("og:description", "twitter:description"):  # Both description tags
         page = set_meta(page, key, description)  # Set it
+    alt = f"Satellite photos of {label}, {longview.SLOTS[0]} and today" if long else f"Map of land change around {label}"  # What this place's card shows, for screen readers
+    page = set_meta(page, "og:image:alt", alt)  # (the page's own text describes the site's card, not this one)
     return set_meta(page, "og:url", f"{base_url}?{query}")  # The shared address itself

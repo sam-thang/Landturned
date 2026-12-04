@@ -3,16 +3,39 @@
   <head> <!-- The head holds settings about the page, not visible content -->
     <meta charset="UTF-8" /> <!-- Use UTF-8 text encoding so all characters (å, ø, é...) display correctly -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Make the page fit phone screens instead of shrinking a desktop layout -->
-    <title>Landturned</title> <!-- The name shown in the browser tab -->
-    <meta name="description" content="See how the land around any address on Earth has changed since 2017: newly built, cleared, greened or flooded, measured from satellite-based land-cover maps." /> <!-- The short summary search engines show under the title -->
+    <title>Landturned: see how any place on Earth has changed</title> <!-- The name in the browser tab, and the headline search engines show for this page -->
+    <meta name="description" content="See the newly built land, cleared green space and new water around any address on Earth since 2017, measured from satellite land-cover data. Free, no sign-up." /> <!-- The short summary search engines show under the title (kept under about 160 characters so it isn't cut off) -->
     <link rel="canonical" href="https://landturned.com/" /> <!-- The page's one official address, so search engines treat other addresses for it (like landturn.onrender.com) as copies -->
     <meta property="og:type" content="website" /> <!-- Link previews ("Open Graph": used by messaging apps and social sites when someone shares the link): what kind of page this is -->
     <meta property="og:site_name" content="Landturned" /> <!-- Link previews: the site's name -->
-    <meta property="og:title" content="Landturned" /> <!-- Link previews: the title -->
-    <meta property="og:description" content="Every place on Earth has turned. See how the land around any address on Earth has changed since 2017: newly built, cleared, greened or flooded, measured from satellite-based land-cover maps." /> <!-- Link previews: the line under the title -->
+    <meta property="og:title" content="Landturned: see how any place on Earth has changed" /> <!-- Link previews: the title -->
+    <meta property="og:description" content="See the newly built land, cleared green space and new water around any address on Earth since 2017, measured from satellite land-cover data." /> <!-- Link previews: the line under the title -->
     <meta property="og:url" content="https://landturned.com/" /> <!-- Link previews: the address to open -->
     <meta property="og:image" content="https://landturned.com/api/preview.jpg" /> <!-- Link previews: the picture (1200 × 630, drawn by the server, backend/app/share.py). For a shared place the server swaps in that place's card -->
+    <meta property="og:image:width" content="1200" /> <!-- The picture's size, so apps can lay out the preview before it loads -->
+    <meta property="og:image:height" content="630" /> <!-- ...its height -->
+    <meta property="og:image:alt" content="Satellite photos of New Capital, Egypt: empty desert in 1985, a new city in 2025" /> <!-- What the picture shows, for people using screen readers -->
     <meta name="twitter:card" content="summary_large_image" /> <!-- Link previews on X/Twitter: the big-picture card -->
+    <meta name="twitter:title" content="Landturned: see how any place on Earth has changed" /> <!-- X/Twitter's own copy of the title -->
+    <meta name="twitter:description" content="See the newly built land, cleared green space and new water around any address on Earth since 2017, measured from satellite land-cover data." /> <!-- ...of the description -->
+    <meta name="twitter:image" content="https://landturned.com/api/preview.jpg" /> <!-- ...and of the picture -->
+    <!-- Structured data ("JSON-LD"): a small, machine-readable description of the site that search engines read, in the
+         schema.org vocabulary. It says this is a free web app, with its name, address and description. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Landturned",
+        "url": "https://landturned.com/",
+        "description": "See the newly built land, cleared green space and new water around any address on Earth since 2017, measured from satellite land-cover data.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and WebGL",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="32x32" /> <!-- The tab icon for every browser (16, 32 and 48 px versions inside; frontend/public) -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" /> <!-- The same icon as a drawing, sharp at any size; browsers that read SVG icons use this one -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> <!-- The icon when someone adds Landturned to an iPhone or iPad home screen (180 x 180) -->

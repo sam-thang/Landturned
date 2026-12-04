@@ -3,7 +3,7 @@
   <head> <!-- Information about the page (not shown directly) -->
     <meta charset="UTF-8" /> <!-- Use UTF-8 text encoding, so letters like × and → display correctly -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Make the page fit phone screens instead of showing a tiny desktop page -->
-    <title>How Landturned works</title> <!-- The name shown in the browser tab -->
+    <title>How Landturned measures land change from satellite maps</title> <!-- The name in the browser tab, and this page's headline in search results (each page has its own) -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" /> <!-- The tab icon for every browser (16, 32 and 48 px versions inside; frontend/public) -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" /> <!-- The same icon as a drawing, sharp at any size; browsers that read SVG icons use this one -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> <!-- The icon when someone adds Landturned to an iPhone or iPad home screen (180 x 180) -->
@@ -11,10 +11,15 @@
     <link rel="canonical" href="https://landturned.com/how/" /> <!-- The page's one official address, so search engines treat other addresses for it (like landturn.onrender.com) as copies -->
     <meta property="og:type" content="website" /> <!-- Link previews ("Open Graph": used by messaging apps and social sites when someone shares the link): what kind of page this is -->
     <meta property="og:site_name" content="Landturned" /> <!-- Link previews: the site's name -->
-    <meta property="og:title" content="How Landturned works" /> <!-- Link previews: the title -->
+    <meta property="og:title" content="How Landturned measures land change from satellite maps" /> <!-- Link previews: the title -->
     <meta property="og:description" content="How Landturned estimates land change from satellite-based land-cover maps, pixel by pixel, and why the results are estimates." /> <!-- Link previews: the line under the title -->
     <meta property="og:url" content="https://landturned.com/how/" /> <!-- Link previews: the address to open -->
-    <meta name="twitter:card" content="summary" /> <!-- Link previews on X/Twitter: a small text card (no preview picture yet) -->
+    <meta property="og:image" content="https://landturned.com/api/preview.jpg" /> <!-- Link previews: the site's picture (1200 × 630, drawn by the server, backend/app/share.py) -->
+    <meta property="og:image:width" content="1200" /> <!-- The picture's size, so apps can lay out the preview before it loads -->
+    <meta property="og:image:height" content="630" /> <!-- ...its height -->
+    <meta property="og:image:alt" content="Satellite photos of New Capital, Egypt: empty desert in 1985, a new city in 2025" /> <!-- What the picture shows, for people using screen readers -->
+    <meta name="twitter:card" content="summary_large_image" /> <!-- Link previews on X/Twitter: the big-picture card -->
+    <meta name="twitter:image" content="https://landturned.com/api/preview.jpg" /> <!-- X/Twitter's own copy of the picture -->
     <link rel="preconnect" href="https://fonts.googleapis.com" /> <!-- Start connecting to Google Fonts early, so the fonts arrive sooner -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> <!-- Same for the server that holds the actual font files -->
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /> <!-- The same two fonts as the app -->

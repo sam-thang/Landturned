@@ -1,0 +1,10 @@
+# Rules for search engines and other crawlers ("robots"). Lines starting with # are comments.
+# Every page may be crawled. The /api/ addresses are the server's data requests, not pages: crawling them would only
+# make the server do slow, costly work (satellite photos, analyses), so they are off limits, except the link-preview
+# picture, which apps such as LinkedIn and X must be allowed to fetch for a shared link to show its picture.
+
+User-agent: *
+Allow: /api/preview.jpg
+Disallow: /api/
+
+Sitemap: https://landturned.com/sitemap.xml
