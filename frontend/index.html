@@ -40,6 +40,8 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" /> <!-- The same icon as a drawing, sharp at any size; browsers that read SVG icons use this one -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> <!-- The icon when someone adds Landturned to an iPhone or iPad home screen (180 x 180) -->
     <!-- Fonts: Space Grotesk and JetBrains Mono are served from this site (see @font-face in src/tokens.css), not from Google Fonts -->
+    <link rel="preload" href="/src/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin /> <!-- Start downloading the main font right away, before the stylesheet asks for it, so text doesn't jump when the font swaps in -->
+    <link rel="preload" href="/src/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin /> <!-- The same for the label font; "crossorigin" is required for fonts, or the browser downloads them twice -->
   </head> <!-- End of the head -->
   <body> <!-- The body holds everything you see on the page -->
     <div class="app"> <!-- The whole app: the globe area and the text panel side by side (or stacked on phones) -->
