@@ -39,9 +39,7 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" /> <!-- The tab icon for every browser (16, 32 and 48 px versions inside; frontend/public) -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" /> <!-- The same icon as a drawing, sharp at any size; browsers that read SVG icons use this one -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" /> <!-- The icon when someone adds Landturned to an iPhone or iPad home screen (180 x 180) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" /> <!-- Start connecting to Google Fonts early, so the fonts arrive sooner -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> <!-- Same for the server that holds the actual font files -->
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /> <!-- Load the two mockup fonts; "display=swap" shows a standard font until they arrive -->
+    <!-- Fonts: Space Grotesk and JetBrains Mono are served from this site (see @font-face in src/tokens.css), not from Google Fonts -->
   </head> <!-- End of the head -->
   <body> <!-- The body holds everything you see on the page -->
     <div class="app"> <!-- The whole app: the globe area and the text panel side by side (or stacked on phones) -->

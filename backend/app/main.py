@@ -37,7 +37,13 @@ async def send_to_official_address(request: Request, call_next):
     if host == RENDER_HOST and request.url.path != "/api/health":  # Render's address, and not its health check:
         query = f"?{request.url.query}" if request.url.query else ""  # Keep the "?lat=...&lon=..." part, if any
         return RedirectResponse(f"{OFFICIAL_SITE}{request.url.path}{query}", status_code=301)  # Same page, official address, moved permanently
-    return await call_next(request)  # Any other address: carry on as normal
+    response = await call_next(request)  # Any other address: carry on as normal
+    # The built site's code, styles and fonts live in /assets/, and Vite puts a fingerprint of each file's contents in
+    # its name (e.g. main-jp_8XPK4.js). A changed file gets a new name, so browsers may keep these for a year
+    # ("immutable": don't even ask whether they changed) and repeat visits don't download them again.
+    if request.url.path.startswith("/assets/") and response.status_code == 200:  # A fingerprinted file, found:
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"  # Keep it for a year (31,536,000 s)
+    return response  # The answer, on its way
 
 # Check which land-cover years exist (is a newer year than the newest known one published yet?) as soon as the server starts,
 # in the background, so the first visitor doesn't wait for it. "daemon=True": this helper never keeps the server from stopping.

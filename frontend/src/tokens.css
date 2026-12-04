@@ -1,6 +1,26 @@
 /* ---------- Design tokens ---------- */
 /* Shared by both pages (the app and "How this works"), so the colours and fonts are defined in one place only.
    "Custom properties" (names starting with --) store values once, so we can reuse them everywhere with var(--name) */
+
+/* The two fonts, served from this site instead of Google Fonts, so the page doesn't wait on another server before it
+   can show anything. Each file is a "variable" font: one file holds every weight, so font-weight gives the range it
+   covers. WOFF2 is the compressed web format. font-display: swap shows the text in a standard font at once and swaps
+   in these when they arrive. Both are free fonts under the SIL Open Font License (the OFL-*.txt files next to them). */
+@font-face {
+  font-family: 'Space Grotesk'; /* The name the rest of the CSS uses (see --sans below) */
+  src: url('./fonts/SpaceGrotesk.woff2') format('woff2'); /* The file (Vite gives it a unique name when building) */
+  font-weight: 300 700; /* The weights this one file covers */
+  font-style: normal; /* Upright letters (there's no italic) */
+  font-display: swap; /* Show text right away in a standard font, then swap this in */
+}
+@font-face {
+  font-family: 'JetBrains Mono'; /* The drawing-label font (see --mono below) */
+  src: url('./fonts/JetBrainsMono.woff2') format('woff2'); /* The file */
+  font-weight: 100 800; /* The weights this one file covers */
+  font-style: normal; /* Upright letters */
+  font-display: swap; /* Show text right away, then swap this in */
+}
+
 :root {
   --bg: #0a0c0f; /* Page background: almost black */
   --panel: #0e1115; /* Text panel background: a touch lighter than the page */
